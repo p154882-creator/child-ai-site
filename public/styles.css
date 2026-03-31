@@ -1,0 +1,344 @@
+:root {
+  --bg-top: #fff4c6;
+  --bg-bottom: #ffe0b2;
+  --card: rgba(255, 255, 255, 0.84);
+  --card-strong: rgba(255, 255, 255, 0.92);
+  --ink: #3a2a13;
+  --muted: #7b6546;
+  --accent: #ff7a59;
+  --accent-strong: #f3542a;
+  --accent-soft: #ffd9c9;
+  --sky: #84c7f4;
+  --green: #89c36b;
+  --shadow: 0 18px 45px rgba(133, 83, 27, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Noto Sans SC", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.75), transparent 32%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+body {
+  padding: 18px 14px 30px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.hero-card,
+.controls-card,
+.dialog-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  padding: 22px 20px 20px;
+  min-height: 240px;
+}
+
+.controls-card,
+.dialog-card {
+  padding: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "ZCOOL KuaiLe", cursive;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 38px;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+.intro {
+  max-width: 22em;
+  margin: 12px 0 18px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.status-strip {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--card-strong);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: #fff4ee;
+  color: var(--accent-strong);
+}
+
+.status-note {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.scene-bubbles .bubble {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+}
+
+.bubble-sun {
+  right: -10px;
+  top: -18px;
+  width: 120px;
+  height: 120px;
+  background:
+    radial-gradient(circle at 30% 30%, #fff9d8, #ffd65a 60%, #ffb530 100%);
+}
+
+.bubble-cloud {
+  right: 52px;
+  bottom: 14px;
+  width: 112px;
+  height: 54px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    24px -12px 0 0 rgba(255, 255, 255, 0.9),
+    44px 4px 0 0 rgba(255, 255, 255, 0.82),
+    -18px 8px 0 0 rgba(255, 255, 255, 0.7);
+}
+
+.bubble-star {
+  left: 22px;
+  bottom: 20px;
+  width: 76px;
+  height: 76px;
+  background:
+    radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.95), rgba(132, 199, 244, 0.2) 68%, transparent 72%);
+  animation: float-star 3.5s ease-in-out infinite;
+}
+
+.start-button,
+.ghost-button {
+  border: 0;
+  cursor: pointer;
+}
+
+.start-button {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--green), #62a845);
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 14px 24px rgba(91, 145, 68, 0.28);
+}
+
+.talk-button {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 16px 0 12px;
+  padding: 16px;
+  border: 0;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 30% 25%, #ffe8de, #ff9b7c 58%, #ff6f46 100%);
+  color: white;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 24px 40px rgba(226, 99, 52, 0.32);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  touch-action: none;
+}
+
+.talk-button:disabled {
+  filter: grayscale(0.35);
+  opacity: 0.72;
+}
+
+.talk-button.is-recording {
+  transform: scale(0.97);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    0 10px 28px rgba(226, 99, 52, 0.26);
+}
+
+.talk-button-core {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.talk-label {
+  font-family: "ZCOOL KuaiLe", cursive;
+  font-size: clamp(30px, 8vw, 42px);
+}
+
+.talk-hint {
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.support-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.style-switch {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.style-switch select,
+.style-switch input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(123, 101, 70, 0.18);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ghost-button {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 122, 89, 0.12);
+  color: var(--accent-strong);
+}
+
+.ghost-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.transcript-preview {
+  margin: 14px 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 244, 238, 0.88);
+  color: var(--muted);
+  min-height: 74px;
+  line-height: 1.6;
+}
+
+.conversation {
+  display: grid;
+  gap: 12px;
+}
+
+.message {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.message-role {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+}
+
+.message-text {
+  line-height: 1.7;
+}
+
+.message[data-role="user"] {
+  background: rgba(132, 199, 244, 0.16);
+}
+
+.message[data-role="assistant"] {
+  background: rgba(255, 235, 197, 0.55);
+}
+
+@keyframes float-star {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 12px 10px 24px;
+  }
+
+  .hero-card,
+  .controls-card,
+  .dialog-card {
+    border-radius: 24px;
+  }
+
+  .support-row {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+}

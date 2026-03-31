@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>小星星心情屋</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">手机互动实验原型</p>
+          <h1>小星星心情屋</h1>
+          <p class="intro">
+            点一下开始，听听 AI 小伙伴的问题。按住下面的大按钮说话，松开后它会继续温柔地问下一个问题。
+          </p>
+        </div>
+
+        <div class="status-strip">
+          <div class="status-pill" id="statusPill">准备好了</div>
+          <div class="status-note" id="statusNote">
+            建议在安静环境中使用手机浏览器打开
+          </div>
+        </div>
+
+        <div class="scene-bubbles" aria-hidden="true">
+          <span class="bubble bubble-sun"></span>
+          <span class="bubble bubble-cloud"></span>
+          <span class="bubble bubble-star"></span>
+        </div>
+      </section>
+
+      <section class="controls-card">
+        <button id="startButton" class="start-button" type="button">
+          开始聊天
+        </button>
+
+        <button
+          id="holdToTalkButton"
+          class="talk-button"
+          type="button"
+          disabled
+          aria-label="按住说话"
+        >
+          <span class="talk-button-core">
+            <span class="talk-label">按住说话</span>
+            <span class="talk-hint">按住时录音，松开发送</span>
+          </span>
+        </button>
+
+        <div class="support-row">
+          <label class="style-switch">
+            <span>AI语气</span>
+            <select id="styleSelect">
+              <option value="storybook">讲故事</option>
+              <option value="nursery">童谣轻唱</option>
+            </select>
+          </label>
+
+          <label class="style-switch">
+            <span>称呼</span>
+            <input id="childNameInput" type="text" maxlength="10" value="小朋友" />
+          </label>
+        </div>
+      </section>
+
+      <section class="dialog-card">
+        <div class="dialog-header">
+          <h2>聊天记录</h2>
+          <button id="replayButton" class="ghost-button" type="button" disabled>
+            再读一遍
+          </button>
+        </div>
+
+        <div id="transcriptPreview" class="transcript-preview">
+          松开按钮后，这里会显示刚刚识别到的话。
+        </div>
+
+        <div id="conversation" class="conversation" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-role"></div>
+        <div class="message-text"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

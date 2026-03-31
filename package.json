@@ -1,0 +1,12 @@
+{
+  "name": "child-checkin-doubao-demo",
+  "version": "1.0.0",
+  "description": "Mobile-first child voice check-in demo with Doubao proxy.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
